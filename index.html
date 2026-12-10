@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#08131f" />
+    <meta name="description" content="CROSSING — an original arcade road-and-river crossing game. Hop the traffic, ride the river, fill five bays." />
+    <title>CROSSING — original arcade crossing game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" width="960" height="720" aria-label="CROSSING game field"></canvas>
+
+      <div id="hud" class="hidden" aria-live="polite">
+        <div class="hud-left">
+          <div class="hud-stat">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">LEVEL</span>
+            <span id="hud-level" class="hud-value">1</span>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="hud-timer">
+            <div id="hud-time-fill"></div>
+          </div>
+          <div class="hud-subline">
+            <span id="hud-time-text">45s</span>
+            <span id="hud-bays">BAYS 0 / 5</span>
+          </div>
+          <div id="hud-lives" class="hud-lives" aria-label="Lives"></div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-sound" class="icon-btn" aria-label="Toggle sound" aria-pressed="true">♪</button>
+          <button id="btn-pause" class="icon-btn" aria-label="Pause" aria-pressed="false">Ⅱ</button>
+        </div>
+      </div>
+
+      <div id="banner" class="hidden">
+        <div id="banner-title"></div>
+        <div id="banner-sub"></div>
+      </div>
+
+      <section id="screen-title" class="screen">
+        <div class="title-inner">
+          <p class="title-kicker">ORIGINAL ARCADE HOMAGE · NO RIPOFFS, JUST HOPPING</p>
+          <h1 class="wordmark"><span class="wm-cross">CROSS</span><span class="wm-ing">ING</span></h1>
+          <p class="title-sub">
+            Five road lanes. A wild river. Five bays to fill.<br />
+            A tiny hopper with places to be.
+          </p>
+          <button id="btn-play" class="btn-primary">▶ PLAY</button>
+          <div class="controls-hint">
+            <div class="hint-row">
+              <span class="keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+              <span>or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · swipe on touch</span>
+            </div>
+            <div class="hint-row">
+              <span><kbd>P</kbd> pause · <kbd>M</kbd> mute · ride logs &amp; turtles · <kbd>Enter</kbd> start</span>
+            </div>
+          </div>
+          <p class="title-credits">BEST <span id="best-title">0</span> · Hand-drawn in Canvas 2D · Synth audio, zero asset files</p>
+        </div>
+      </section>
+
+      <section id="screen-over" class="screen hidden">
+        <div class="title-inner">
+          <p class="title-kicker">THE CROSSING GOT YOU</p>
+          <h1 class="wordmark small"><span class="wm-cross">GAME</span><span class="wm-ing"> OVER</span></h1>
+          <div class="final-stats">
+            <div class="hud-stat"><span class="hud-label">SCORE</span><span id="final-score" class="hud-value big">0</span></div>
+            <div class="hud-stat"><span class="hud-label">LEVEL</span><span id="final-level" class="hud-value big">1</span></div>
+            <div class="hud-stat"><span class="hud-label">BEST</span><span id="final-best" class="hud-value big">0</span></div>
+          </div>
+          <button id="btn-restart" class="btn-primary">↻ PLAY AGAIN</button>
+          <p class="title-credits">Press <kbd>Enter</kbd> to restart</p>
+        </div>
+      </section>
+
+      <section id="screen-pause" class="screen hidden">
+        <div class="panel center">
+          <h2>PAUSED</h2>
+          <p>The traffic can wait. Press <kbd>P</kbd> or resume.</p>
+          <button id="btn-resume" class="btn-primary">RESUME</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
